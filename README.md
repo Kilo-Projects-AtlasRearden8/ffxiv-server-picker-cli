@@ -1,93 +1,110 @@
 # FFXIV Data Center & Server Picker
 
-A local-first Python CLI that helps new Final Fantasy XIV players pick a data
-center and server based on language, population, and play style.
+A friendly, local-first Python CLI that helps new Final Fantasy XIV players
+pick a data center and server based on language, population, and play style.
 
-New players often pick a data center blindly, then discover the community
-speaks a different language, the market board is quiet, or moving costs a paid
-character transfer. This tool asks a few plain-English questions and prints a
-personalized recommendation report explaining why each suggested data center
-fits — no network, no accounts, no secrets, no personal data.
+Picking your first FFXIV data center can feel overwhelming. Most new players
+choose blindly or just follow a friend — and then discover the community speaks
+a different language, the market board is quiet, or moving to a better server
+costs real money. This tool asks a few plain-English questions and prints a
+personalized recommendation report that explains why each suggested data center
+fits you.
 
-Built and maintained by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana) —
-beginner-friendly AI education, books, and practical tools.
+No network, no accounts, no secrets, no personal data. Everything runs on your
+own computer.
 
-## Features
+Built by **Asdale Dynamics, LLC** (Dylan Asdale, Indiana) — beginner-friendly
+AI education, books, and practical tools, written "like a friend would": plain
+English, step by step, never condescending.
 
-* **Local-first:** all data center and world data is embedded in the package.
-  Nothing phones home.
-* **Personalized:** picks language (English/Japanese), population tier
-  (High/Medium/Low), and play style (casual, social, hardcore, raid, rp,
-  crafting, new_player).
-* **Recommendation report:** ranked results with a score, matching worlds, and
-  plain-English reasoning.
-* **Optional report file:** write the report to disk with `--report`.
+## What it does
+
+* **Local-first:** all FFXIV data center and world data is embedded in the
+  package. Nothing phones home, ever.
+* **Personalized:** chooses language (English or Japanese), population tier
+  (High, Medium, or Low), and play style (casual, social, hardcore, raid, PvP,
+  RP, crafting, or new_player).
+* **Recommendation report:** ranks data centers by how well they match your
+  preferences, shows the matching worlds, and gives plain-English reasoning for
+  each pick.
+* **Optional report file:** save the report to disk with `--report` so you can
+  read it later.
 * **No dependencies:** Python standard library only.
 * **Offline tests:** `python -m pytest` or `python -m unittest discover`.
 * **License:** MIT. Copyright (c) 2026 Asdale Dynamics, LLC.
 
 ## Usage
 
-Install from source:
+### Install
 
 ```bash
 cd ffxiv-server-picker-cli
-python -m pip install .
+python3 -m venv .venv --system-site-packages
+.venv/bin/python -m pip install -e .
 ```
 
-Run the interactive picker (recommended for first-time users):
+### Run the interactive picker (recommended for first-time users)
 
 ```bash
-ffxiv-picker
+.venv/bin/ffxiv-picker
 ```
 
 Answer the prompts for language, population, play style, and region. A
-recommendation report prints to the terminal.
+recommendation report prints to your terminal.
 
-Run non-interactively with copy-paste commands:
+You can also run it as a module:
 
 ```bash
-ffxiv-picker --language English --population High --play-style casual --play-style social
+.venv/bin/python -m ffxiv_picker
 ```
 
-Filter by region:
+### Run non-interactively (copy-paste commands)
+
+Pick an English-speaking, high-population data center good for casual and
+social play:
 
 ```bash
-ffxiv-picker --language English --population High --play-style casual --region "North America"
+.venv/bin/ffxiv-picker --language English --population High --play-style casual --play-style social
 ```
 
-Write the report to a file:
+Stay in North America:
 
 ```bash
-ffxiv-picker --language English --population Medium --play-style casual --report recommendation.txt
+.venv/bin/ffxiv-picker --language English --population High --play-style casual --region "North America"
+```
+
+Save the report to a file:
+
+```bash
+.venv/bin/ffxiv-picker --language English --population Medium --play-style casual --report recommendation.txt
 cat recommendation.txt
 ```
 
-List all embedded data centers and worlds:
+List every embedded data center and its worlds:
 
 ```bash
-ffxiv-picker --list-dcs
+.venv/bin/ffxiv-picker --list-dcs
 ```
 
 Show the version:
 
 ```bash
-ffxiv-picker --version
+.venv/bin/ffxiv-picker --version
 ```
 
-Run the test suite offline:
+### Run the tests offline
 
 ```bash
-python -m pytest
+.venv/bin/python -m pytest
 ```
 
 Or with the standard library runner:
 
 ```bash
-python -m unittest discover -s tests
+.venv/bin/python -m unittest discover -s tests
 ```
 
-## Example output
+## What the report looks like
 
 ```
 ============================================================
@@ -120,6 +137,9 @@ Recommended data centers (best fit first):
 ============================================================
 Local-first. No network, no accounts, no secrets. Asdale Dynamics, LLC.
 ```
+
+The `...` means the report lists every matching data center, not just the first
+one.
 
 ## Data notes
 
