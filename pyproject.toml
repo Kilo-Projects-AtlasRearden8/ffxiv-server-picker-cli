@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ffxiv-server-picker"
+version = "1.0.0"
+description = "Local-first Python CLI that helps new FFXIV players pick a data center and server based on language, population, and play style."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+license = { file = "LICENSE" }
+keywords = ["ffxiv", "final fantasy xiv", "data center", "server", "cli"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Topic :: Games/Entertainment",
+]
+
+[project.scripts]
+ffxiv-picker = "ffxiv_picker.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
